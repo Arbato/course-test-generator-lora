@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Training artifacts (промежуточные чекпоинты)
+**/adapters/0*_adapters.safetensors
+**/training.log
+**/*.log
+
+# Локальные сборки графика
+val_loss_trajectory.pdf

@@ -1,0 +1,29 @@
+# Qwen 2.5 7B LoRA — эксперимент B (rank=8 + dropout=0.05, 307 записей, 500 итераций)
+# Цель — проверить, помогает ли регуляризация dropout в LoRA-слоях против переобучения.
+# Датасет тот же, что в v2 и A, для чистого сравнения.
+model: "mlx-community/Qwen2.5-7B-Instruct-4bit"
+
+# LoRA параметры: rank=8 как v2 (база), но dropout 0.05 вместо 0
+num_layers: 16
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05
+
+# Обучение: 500 итераций (на 100 больше, чем v2/A — дать запас при регуляризации)
+batch_size: 1
+iters: 500
+learning_rate: 1e-5
+val_batches: 25
+steps_per_eval: 25
+steps_per_report: 10
+save_every: 25
+seed: 0
+
+# Пути
+adapter_path: "./adapters"
+data: "./data"
+train: true
+test: false
+
+max_seq_length: 2048
